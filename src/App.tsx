@@ -1,32 +1,25 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './components/home/Home';
 import ListarCliente from './components/listar-cliente/ListarCliente';
 import CriarCliente from './components/criar-cliente/CriarCliente';
-import './App.css';
+import Layout from './components/layout/layout';
 import { ClienteProvider } from './contexts/ClienteContext';
-import '@fortawesome/fontawesome-free/css/all.min.css';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
 function App() {
   return (
     <ClienteProvider>
       <Router>
-        <div className="app-container">
-          <div className="sidebar">
-            <h2>Menu</h2>
-            <Link to="/">Home</Link>
-            <Link to="/listar-cliente">Listar Clientes</Link>
-            <Link to="/criar-cliente">Criar Cliente</Link>
-          </div>
-
-          <div className="content">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/listar-cliente" element={<ListarCliente />} />
-              <Route path="/criar-cliente" element={<CriarCliente />} />
-            </Routes>
-          </div>
-        </div>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/listar-cliente" element={<ListarCliente />} />
+            <Route path="/criar-cliente" element={<CriarCliente />} />
+          </Routes>
+        </Layout>
       </Router>
     </ClienteProvider>
   );

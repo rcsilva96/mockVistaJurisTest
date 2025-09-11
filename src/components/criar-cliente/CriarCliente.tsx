@@ -1,6 +1,7 @@
 import React, { useState, useContext } from 'react';
 import type { Cliente } from '../../services/types';
-import './CriarCliente.css';
+// Remove a importação do CSS customizado
+// import './CriarCliente.css';
 import { useNavigate } from 'react-router-dom';
 import { ClienteContext } from '../../contexts/ClienteContext';
 import { toast, ToastContainer } from 'react-toastify';
@@ -8,9 +9,10 @@ import 'react-toastify/dist/ReactToastify.css';
 
 const CriarCliente: React.FC = () => {
   const [cliente, setCliente] = useState<Cliente>({ nome: '', email: '', telefone: '' });
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const context = useContext(ClienteContext);
-
+  
   if (!context) throw new Error('ClienteContext não encontrado');
   const { addCliente } = context;
 
@@ -19,48 +21,181 @@ const CriarCliente: React.FC = () => {
     setCliente(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
     if (!cliente.nome.trim()) {
       toast.error('Você deve informar o nome do cliente', { theme: 'colored' });
       return;
     }
 
-    addCliente({ ...cliente, id: Date.now().toString() });
-    toast.success(`Cliente ${cliente.nome} criado com sucesso!`, { theme: 'colored' });
-    setCliente({ nome: '', email: '', telefone: '' });
-
-    // Navegar após um curto delay para mostrar o toast
-    setTimeout(() => navigate('/listar-cliente'), 3500);
+    setIsLoading(true);
+    
+    try {
+      addCliente({ ...cliente, id: Date.now().toString() });
+      toast.success(`Cliente ${cliente.nome} criado com sucesso!`, { theme: 'colored' });
+      setCliente({ nome: '', email: '', telefone: '' });
+      
+      // Navegar após um curto delay para mostrar o toast
+      setTimeout(() => navigate('/listar-cliente'), 2000);
+    } catch (error) {
+      toast.error('Erro ao criar cliente. Tente novamente.', { theme: 'colored' });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
-    <div className="form-container">
+    <div className="p-4">
       <ToastContainer position="top-right" autoClose={3000} />
-      <h1>Criar Cliente</h1>
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label>Nome:</label>
-          <input type="text" name="nome" value={cliente.nome} onChange={handleChange} required />
-        </div>
+      
+      {/* Breadcrumb */}
+      <nav aria-label="breadcrumb" className="mb-4">
+        <ol className="breadcrumb">
+          <li className="breadcrumb-item">
+            <button 
+              className="btn btn-link p-0 text-decoration-none"
+              onClick={() => navigate('/dashboard')}
+            >
+              Dashboard
+            </button>
+          </li>
+          <li className="breadcrumb-item">
+            <button 
+              className="btn btn-link p-0 text-decoration-none"
+              onClick={() => navigate('/listar-cliente')}
+            >
+              Clientes
+            </button>
+          </li>
+          <li className="breadcrumb-item active" aria-current="page">Criar Cliente</li>
+        </ol>
+      </nav>
 
-        <div className="form-group">
-          <label>Email:</label>
-          <input type="email" name="email" value={cliente.email} onChange={handleChange} />
-        </div>
+      <div className="row justify-content-center">
+        <div className="col-12 col-md-10 col-lg-8">
+          {/* Card principal */}
+          <div className="card shadow-sm">
+            <div className="card-header bg-primary text-white">
+              <div className="d-flex align-items-center">
+                <i className="bi bi-person-plus-fill me-2 fs-5"></i>
+                <h4 className="mb-0">Criar Novo Cliente</h4>
+              </div>
+            </div>
+            
+            <div className="card-body">
+              <form onSubmit={handleSubmit}>
+                {/* Campo Nome */}
+                <div className="mb-3">
+                  <label htmlFor="nome" className="form-label fw-semibold">
+                    <i className="bi bi-person me-1"></i>
+                    Nome *
+                  </label>
+                  <input 
+                    type="text" 
+                    className="form-control form-control-lg" 
+                    id="nome"
+                    name="nome" 
+                    value={cliente.nome} 
+                    onChange={handleChange} 
+                    placeholder="Digite o nome completo do cliente"
+                    required 
+                  />
+                  <div className="form-text">
+                    Este campo é obrigatório
+                  </div>
+                </div>
 
-        <div className="form-group">
-          <label>Telefone:</label>
-          <input type="tel" name="telefone" value={cliente.telefone} onChange={handleChange} />
-        </div>
+                {/* Campo Email */}
+                <div className="mb-3">
+                  <label htmlFor="email" className="form-label fw-semibold">
+                    <i className="bi bi-envelope me-1"></i>
+                    Email
+                  </label>
+                  <input 
+                    type="email" 
+                    className="form-control form-control-lg" 
+                    id="email"
+                    name="email" 
+                    value={cliente.email} 
+                    onChange={handleChange}
+                    placeholder="cliente@exemplo.com"
+                  />
+                  <div className="form-text">
+                    Email para comunicação com o cliente
+                  </div>
+                </div>
 
-        <button type="button" className="btn btn-error float-end" onClick={() => navigate('/listar-cliente')}>
-          Voltar
-        </button>
-        <button type="submit" className="btn btn-success">
-          Criar Cliente
-        </button>
-      </form>
+                {/* Campo Telefone */}
+                <div className="mb-4">
+                  <label htmlFor="telefone" className="form-label fw-semibold">
+                    <i className="bi bi-telephone me-1"></i>
+                    Telefone
+                  </label>
+                  <input 
+                    type="tel" 
+                    className="form-control form-control-lg" 
+                    id="telefone"
+                    name="telefone" 
+                    value={cliente.telefone} 
+                    onChange={handleChange}
+                    placeholder="(11) 99999-9999"
+                  />
+                  <div className="form-text">
+                    Telefone para contato
+                  </div>
+                </div>
+
+                {/* Botões */}
+                <div className="d-flex gap-2 justify-content-end">
+                  <button 
+                    type="button" 
+                    className="btn btn-outline-secondary btn-lg"
+                    onClick={() => navigate('/listar-cliente')}
+                    disabled={isLoading}
+                  >
+                    <i className="bi bi-arrow-left me-1"></i>
+                    Voltar
+                  </button>
+                  
+                  <button 
+                    type="submit" 
+                    className="btn btn-primary btn-lg"
+                    disabled={isLoading}
+                  >
+                    {isLoading ? (
+                      <>
+                        <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                        Criando...
+                      </>
+                    ) : (
+                      <>
+                        <i className="bi bi-check-lg me-1"></i>
+                        Criar Cliente
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          {/* Card com dicas */}
+          <div className="card mt-4 border-info">
+            <div className="card-body">
+              <h6 className="card-title text-info">
+                <i className="bi bi-info-circle me-1"></i>
+                Dicas para cadastro
+              </h6>
+              <ul className="card-text small mb-0">
+                <li>O campo <strong>Nome</strong> é obrigatório</li>
+                <li>Email e telefone são opcionais, mas recomendados para comunicação</li>
+                <li>Você pode editar essas informações posteriormente</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
