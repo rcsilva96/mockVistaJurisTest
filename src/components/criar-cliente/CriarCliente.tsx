@@ -2,19 +2,17 @@ import React, { useState, useContext } from 'react';
 import type { Cliente } from '../../services/types';
 import './CriarCliente.css';
 import { useNavigate } from 'react-router-dom';
-import Swal from 'sweetalert2';
+import { ClienteContext } from '../../contexts/ClienteContext';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { ClienteContext } from '../../contexts/ClienteContext';
 
 const CriarCliente: React.FC = () => {
   const [cliente, setCliente] = useState<Cliente>({ nome: '', email: '', telefone: '' });
-  const [editId, setEditId] = useState<string | null>(null);
   const navigate = useNavigate();
   const context = useContext(ClienteContext);
 
   if (!context) throw new Error('ClienteContext não encontrado');
-  const { addCliente, updateCliente } = context;
+  const { addCliente } = context;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -24,26 +22,22 @@ const CriarCliente: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!cliente.nome.trim()) {
-      toast.error('Você deve informar o nome do cliente');
+      toast.error('Você deve informar o nome do cliente', { theme: 'colored' });
       return;
     }
 
-    if (editId) {
-      updateCliente(editId, cliente);
-      toast.success(`Cliente ${cliente.nome} atualizado com sucesso!`);
-      setEditId(null);
-    } else {
-      addCliente(cliente);
-      toast.success(`Cliente ${cliente.nome} criado com sucesso!`);
-    }
-
+    addCliente({ ...cliente, id: Date.now().toString() });
+    toast.success(`Cliente ${cliente.nome} criado com sucesso!`, { theme: 'colored' });
     setCliente({ nome: '', email: '', telefone: '' });
+
+    // Navegar após um curto delay para mostrar o toast
+    setTimeout(() => navigate('/listar-cliente'), 3500);
   };
 
   return (
     <div className="form-container">
       <ToastContainer position="top-right" autoClose={3000} />
-      <h1>{editId ? 'Editar Cliente' : 'Criar Cliente'}</h1>
+      <h1>Criar Cliente</h1>
       <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label>Nome:</label>
@@ -60,17 +54,10 @@ const CriarCliente: React.FC = () => {
           <input type="tel" name="telefone" value={cliente.telefone} onChange={handleChange} />
         </div>
 
-        <button 
-          className="btn btn-error float-end" 
-          onClick={() => navigate('/listar-cliente')}
-        >
+        <button type="button" className="btn btn-error float-end" onClick={() => navigate('/listar-cliente')}>
           Voltar
         </button>
-
-        <button 
-          type="submit"
-          onClick={() => navigate('/listar-cliente')}
-        >
+        <button type="submit" className="btn btn-success">
           Criar Cliente
         </button>
       </form>

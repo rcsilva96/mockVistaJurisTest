@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext } from 'react'; 
 import { useNavigate } from 'react-router-dom';
 import { ClienteContext } from '../../contexts/ClienteContext';
 import { toast, ToastContainer } from 'react-toastify';
@@ -25,7 +25,9 @@ const ListarCliente: React.FC = () => {
     }).then(result => {
       if (result.isConfirmed) {
         deleteCliente(id);
-        toast.success('Cliente deletado com sucesso!');
+        toast.success('Cliente deletado com sucesso!', {
+          theme: "colored"
+        });
       }
     });
   };
@@ -59,16 +61,18 @@ const ListarCliente: React.FC = () => {
                         <td>{cliente.email}</td>
                         <td>{cliente.telefone}</td>
                         <td>
-                          <i
-                            className="fas fa-edit text-primary"
-                            style={{ cursor: 'pointer', marginRight: '10px' }}
+                          <button
+                            className="action-btn edit"
                             onClick={() => window.alert('Será implementado!')}
-                          ></i>
-                          <i
-                            className="fas fa-trash text-danger"
-                            style={{ cursor: 'pointer' }}
+                          >
+                            <i className="fas fa-edit"></i> Editar
+                          </button>
+                          <button
+                            className="action-btn delete"
                             onClick={() => handleDelete(cliente.id!)}
-                          ></i>
+                          >
+                            <i className="fas fa-trash"></i> Excluir
+                          </button>
                         </td>
                       </tr>
                     ))}
