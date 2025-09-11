@@ -1,44 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import type { Cliente } from '../../services/types';
-import * as clienteService from '../../services/ClienteService';
+import { ClienteContext } from '../../contexts/ClienteContext';
 import { toast, ToastContainer } from 'react-toastify';
 import Swal from 'sweetalert2';
 import 'react-toastify/dist/ReactToastify.css';
-import './ListarCliente.css'; 
-
+import './ListarCliente.css';
 
 const ListarCliente: React.FC = () => {
-
-  const [clientes, setClientes] = useState<Cliente[]>([]);
-  const [loading, setLoading] = useState(true);
+  const context = useContext(ClienteContext);
   const navigate = useNavigate();
 
-  const obterClientes = async() => {
+  if (!context) throw new Error('ClienteContext não encontrado');
+  const { clientes, deleteCliente } = context;
 
-    setLoading(true);
-    try{
-
-      const data = await clienteService.getClientes();
-      setClientes(data);
-
-    } catch (err) {
-
-      console.error(err);
-      toast.error('Erro ao carregar o registro de clientes!')
-
-    } finally {
-
-      setLoading(false);
-
-    }
-
-  };
-
-  const deletarCliente = async(id: string) => {
-
-    const result = await Swal.fire({
-
+  const handleDelete = (id: string) => {
+    Swal.fire({
       title: 'Tem certeza?',
       text: 'Você não poderá reverter isso!',
       icon: 'warning',
@@ -46,38 +22,15 @@ const ListarCliente: React.FC = () => {
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
       confirmButtonText: 'Deletar',
-
-    });
-
-    if (result.isConfirmed){
-
-      try{
-
-        await clienteService.deletarCliente(id);
+    }).then(result => {
+      if (result.isConfirmed) {
+        deleteCliente(id);
         toast.success('Cliente deletado com sucesso!');
-        obterClientes();
-
-      } catch (err) {
-
-        console.log(err);
-        toast.error('Erro ao deletar o cliente!');
-
       }
-
-    }
-
-  }
-
-  useEffect( () => {
-
-    obterClientes();
-
-  }, []);
-
-  if (loading) return <p>Carregando lista de clientes...</p>;
+    });
+  };
 
   return (
-
     <div className="container mt-5">
       <ToastContainer position="top-right" autoClose={3000} />
       <div className="row">
@@ -85,11 +38,7 @@ const ListarCliente: React.FC = () => {
           <div className="card">
             <div className="card-body text-center">
               <span className="titulo">LISTA DE CLIENTES</span>
-
-              <button
-                className="btn btn-success float-end"
-                onClick={() => navigate('/criar-cliente')}
-              >
+              <button className="btn btn-success float-end" onClick={() => navigate('/criar-cliente')}>
                 Novo cliente
               </button>
 
@@ -100,10 +49,11 @@ const ListarCliente: React.FC = () => {
                       <th>Nome</th>
                       <th>E-mail</th>
                       <th>Telefone</th>
+                      <th>Ações</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {clientes.map((cliente) => (
+                    {clientes.map(cliente => (
                       <tr key={cliente.id}>
                         <td>{cliente.nome}</td>
                         <td>{cliente.email}</td>
@@ -112,12 +62,12 @@ const ListarCliente: React.FC = () => {
                           <i
                             className="fas fa-edit text-primary"
                             style={{ cursor: 'pointer', marginRight: '10px' }}
-                            onClick={() => window.alert('Será implementado!')}//navigate(`/editar-cliente/${p._id}`)}
+                            onClick={() => window.alert('Será implementado!')}
                           ></i>
                           <i
                             className="fas fa-trash text-danger"
                             style={{ cursor: 'pointer' }}
-                            onClick={() => deletarCliente(cliente.id!)} // Revisar isso aqui!
+                            onClick={() => handleDelete(cliente.id!)}
                           ></i>
                         </td>
                       </tr>
@@ -125,9 +75,7 @@ const ListarCliente: React.FC = () => {
                   </tbody>
                 </table>
               ) : (
-                <h5 style={{ textAlign: 'start', marginTop: '10px' }}>
-                  Não há clientes para exibir!
-                </h5>
+                <h5 style={{ textAlign: 'start', marginTop: '10px' }}>Não há clientes para exibir!</h5>
               )}
             </div>
           </div>
@@ -135,7 +83,6 @@ const ListarCliente: React.FC = () => {
       </div>
     </div>
   );
-
 };
 
 export default ListarCliente;
