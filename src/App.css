@@ -9,13 +9,6 @@ body {
   background-color: #f8f9fa;
 }
 
-.container, 
-.container-fluid,
-.row {
-  max-width: none !important;
-  width: 100% !important;
-}
-
 .list-group-item:hover:not(.bg-primary) {
   background-color: #495057 !important;
   transform: translateX(5px);
