@@ -1,16 +1,32 @@
-body {
+* {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* Animações suaves para hover */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: #f8f9fa;
+}
+
+.container, 
+.container-fluid,
+.row {
+  max-width: none !important;
+  width: 100% !important;
+}
+
 .list-group-item:hover:not(.bg-primary) {
-  background-color: #f8f9fa !important;
+  background-color: #495057 !important;
   transform: translateX(5px);
   transition: all 0.2s ease;
 }
 
-/* Garantir que dropdowns funcionem */
 .dropdown-menu {
   z-index: 1070;
+}
+
+main {
+  width: 100% !important;
+  max-width: none !important;
 }

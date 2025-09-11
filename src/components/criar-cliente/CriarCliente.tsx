@@ -1,7 +1,5 @@
 import React, { useState, useContext } from 'react';
 import type { Cliente } from '../../services/types';
-// Remove a importação do CSS customizado
-// import './CriarCliente.css';
 import { useNavigate } from 'react-router-dom';
 import { ClienteContext } from '../../contexts/ClienteContext';
 import { toast, ToastContainer } from 'react-toastify';
@@ -36,7 +34,6 @@ const CriarCliente: React.FC = () => {
       toast.success(`Cliente ${cliente.nome} criado com sucesso!`, { theme: 'colored' });
       setCliente({ nome: '', email: '', telefone: '' });
       
-      // Navegar após um curto delay para mostrar o toast
       setTimeout(() => navigate('/listar-cliente'), 2000);
     } catch (error) {
       toast.error('Erro ao criar cliente. Tente novamente.', { theme: 'colored' });
@@ -46,7 +43,8 @@ const CriarCliente: React.FC = () => {
   };
 
   return (
-    <div className="p-4">
+    // REMOVE container-fluid - usa largura total
+    <div className="w-100 p-4 justify-content-center" style={{ maxWidth: 'none' }}>
       <ToastContainer position="top-right" autoClose={3000} />
       
       {/* Breadcrumb */}
@@ -72,9 +70,9 @@ const CriarCliente: React.FC = () => {
         </ol>
       </nav>
 
-      <div className="row justify-content-center">
-        <div className="col-12 col-md-10 col-lg-8">
-          {/* Card principal */}
+      {/* Card do Formulário - LARGURA OTIMIZADA */}
+      <div className="row">
+        <div className="col-12 col-lg-8 col-xl-6">
           <div className="card shadow-sm">
             <div className="card-header bg-primary text-white">
               <div className="d-flex align-items-center">
@@ -179,19 +177,33 @@ const CriarCliente: React.FC = () => {
               </form>
             </div>
           </div>
+        </div>
 
-          {/* Card com dicas */}
-          <div className="card mt-4 border-info">
+        {/* Coluna lateral com dicas - USA O ESPAÇO DISPONÍVEL */}
+        <div className="col-12 col-lg-4 col-xl-6">
+          <div className="card border-info h-100">
             <div className="card-body">
               <h6 className="card-title text-info">
                 <i className="bi bi-info-circle me-1"></i>
                 Dicas para cadastro
               </h6>
-              <ul className="card-text small mb-0">
+              <ul className="card-text mb-0">
                 <li>O campo <strong>Nome</strong> é obrigatório</li>
-                <li>Email e telefone são opcionais, mas recomendados para comunicação</li>
+                <li>Email e telefone são opcionais, mas recomendados</li>
                 <li>Você pode editar essas informações posteriormente</li>
+                <li>Use nomes completos para melhor organização</li>
               </ul>
+
+              <hr />
+
+              <h6 className="text-secondary">
+                <i className="bi bi-lightbulb me-1"></i>
+                Próximos passos
+              </h6>
+              <p className="small text-muted">
+                Após criar o cliente, você poderá adicionar casos, 
+                documentos e agendar compromissos relacionados.
+              </p>
             </div>
           </div>
         </div>

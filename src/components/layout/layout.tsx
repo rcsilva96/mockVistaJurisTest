@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 interface LayoutProps {
@@ -8,7 +8,6 @@ interface LayoutProps {
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
-  const sidebarRef = useRef<HTMLDivElement>(null);
 
   const menuItems = [
     { path: '/', icon: 'bi-house-door-fill', label: 'Dashboard' },
@@ -25,33 +24,11 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     }
   };
 
-  // Fechar ao clicar fora
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (sidebarRef.current && !sidebarRef.current.contains(event.target as Node)) {
-        setSidebarOpen(false);
-      }
-    };
-
-    if (sidebarOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [sidebarOpen]);
-
-  // Fechar sidebar ao mudar de rota
-  useEffect(() => {
-    setSidebarOpen(false);
-  }, [location.pathname]);
-
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f8f9fa' }}>
-      {/* Navbar Superior */}
-      <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm border-bottom sticky-top">
-        <div className="container-fluid">
+    <>
+      {/* Navbar Superior FIXA */}
+      <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm border-bottom fixed-top">
+        <div className="container-fluid px-3">
           <div className="d-flex align-items-center">
             {/* Botão Hambúrguer */}
             <button 
@@ -66,8 +43,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             <div className="d-flex align-items-center">
               <i className="bi bi-briefcase-fill text-primary me-2" style={{ fontSize: '1.5rem' }}></i>
               <span className="navbar-brand mb-0 fw-bold text-primary">VistaJuris</span>
-              <span className="text-muted mx-2">|</span>
-              <span className="fw-semibold text-dark">{getPageTitle()}</span>
+              <span className="text-muted mx-2 d-none d-md-inline">|</span>
+              <span className="fw-semibold text-dark d-none d-md-inline">{getPageTitle()}</span>
             </div>
           </div>
 
@@ -84,7 +61,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 data-bs-toggle="dropdown"
               >
                 <i className="bi bi-person-circle me-1"></i>
-                Advogado
+                <span className="d-none d-md-inline">Advogado</span>
               </button>
               <ul className="dropdown-menu dropdown-menu-end">
                 <li><a className="dropdown-item" href="#"><i className="bi bi-gear me-2"></i>Configurações</a></li>
@@ -96,70 +73,71 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         </div>
       </nav>
 
-      {/* Overlay para mobile */}
+      {/* Overlay para Sidebar */}
       {sidebarOpen && (
         <div 
-          className="position-fixed w-100 h-100 bg-dark"
-          style={{ 
-            top: 0, 
-            left: 0, 
-            zIndex: 1040, 
-            opacity: 0.5 
-          }}
+          className="position-fixed w-100 h-100 bg-dark bg-opacity-50"
+          style={{ top: 0, left: 0, zIndex: 1040 }}
+          onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* Sidebar */}
+      {/* Sidebar Lateral */}
       <div 
-        ref={sidebarRef}
-        className={`position-fixed bg-white shadow-lg h-100 ${sidebarOpen ? '' : 'd-none'}`}
+        className={`offcanvas offcanvas-start ${sidebarOpen ? 'show' : ''}`}
         style={{ 
-          top: 0, 
-          left: 0, 
-          width: '280px', 
-          zIndex: 1050,
-          paddingTop: '76px' // Altura da navbar
+          width: '280px',
+          visibility: sidebarOpen ? 'visible' : 'hidden',
+          transform: sidebarOpen ? 'translateX(0)' : 'translateX(-100%)',
+          transition: 'transform 0.3s ease-in-out'
         }}
       >
-        {/* Lista de Menu */}
-        <div className="list-group list-group-flush">
-          {menuItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`list-group-item list-group-item-action border-0 py-3 ${
-                location.pathname === item.path ? 'bg-primary text-white' : 'text-dark'
-              }`}
-              style={{
-                borderLeft: location.pathname === item.path ? '4px solid #0d6efd' : '4px solid transparent',
-                transition: 'all 0.2s ease'
-              }}
-            >
-              <i className={`${item.icon} me-3`} style={{ fontSize: '1.1rem' }}></i>
-              <span>{item.label}</span>
-              {location.pathname === item.path && (
-                <i className="bi bi-chevron-right float-end mt-1"></i>
-              )}
-            </Link>
-          ))}
+        <div className="offcanvas-header bg-dark text-white">
+          <h5 className="offcanvas-title">
+            <i className="bi bi-briefcase-fill me-2"></i>
+            Menu
+          </h5>
+          <button 
+            type="button" 
+            className="btn-close btn-close-white"
+            onClick={() => setSidebarOpen(false)}
+          ></button>
         </div>
-
-        {/* Rodapé do Menu */}
-        <div className="position-absolute bottom-0 w-100 p-3 border-top">
-          <div className="text-center">
-            <small className="text-muted">
-              <i className="bi bi-shield-check me-1"></i>
-              VistaJuris v1.0
-            </small>
+        
+        <div className="offcanvas-body p-0 bg-dark">
+          <div className="list-group list-group-flush">
+            {menuItems.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`list-group-item list-group-item-action bg-dark text-white border-0 py-3 ${
+                  location.pathname === item.path ? 'bg-primary' : ''
+                }`}
+                onClick={() => setSidebarOpen(false)}
+                style={{
+                  borderLeft: location.pathname === item.path ? '4px solid #0d6efd' : '4px solid transparent'
+                }}
+              >
+                <i className={`${item.icon} me-3`}></i>
+                {item.label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Conteúdo Principal */}
-      <main>
+      {/* Conteúdo Principal - LARGURA TOTAL GARANTIDA */}
+      <main 
+        style={{ 
+          marginTop: '76px', // Altura da navbar fixa
+          minHeight: 'calc(100vh - 76px)',
+          width: '100%',
+          maxWidth: 'none' // REMOVE qualquer limitação de largura
+        }}
+      >
         {children}
       </main>
-    </div>
+    </>
   );
 };
 
