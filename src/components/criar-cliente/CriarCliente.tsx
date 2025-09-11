@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
 import type { Cliente } from '../../services/types';
 import './CriarCliente.css';
+import { useNavigate } from 'react-router-dom';
 
 const CriarCliente: React.FC = () => {
+
   const [cliente, setCliente] = useState<Cliente>({
     nome: '',
     email: '',
     telefone: '',
   });
+
+  const navigate = useNavigate();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -57,6 +61,12 @@ const CriarCliente: React.FC = () => {
           />
         </div>
 
+        <button 
+          className="btn btn-error float-end"
+          onClick={ () => navigate('/listar-cliente')}
+        >
+          Voltar
+        </button>
         <button type="submit">Criar Cliente</button>
       </form>
     </div>
