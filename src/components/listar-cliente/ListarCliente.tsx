@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'; 
+import React, { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ClienteContext } from '../../contexts/ClienteContext';
 import { toast, ToastContainer } from 'react-toastify';
@@ -39,7 +39,7 @@ const ListarCliente: React.FC = () => {
             <div className="card shadow-sm">
               <div className="card-header bg-primary text-white d-flex align-items-center justify-content-between">
                 <h4 className="mb-0">Lista de Clientes</h4>
-                <button 
+                <button
                   className="btn btn-success btn-sm"
                   onClick={() => navigate('/criar-cliente')}
                 >
@@ -65,18 +65,48 @@ const ListarCliente: React.FC = () => {
                           <td>{cliente.email}</td>
                           <td>{cliente.telefone}</td>
                           <td>
+
                             <button
-                              className="btn btn-outline-info btn-sm me-1"
+                              className="btn btn-outline-primary btn-sm me-1"
                               onClick={() => navigate('/criar-cliente', { state: cliente })}
+                              data-bs-toggle="tooltip"
+                              title="Editar cliente"
                             >
                               <i className="fas fa-edit"></i>
                             </button>
+
+                            <button
+                              className="btn btn-outline-info btn-sm me-1"
+                              onClick={() => Swal.fire({
+                                title: 'Detalhes do Cliente',
+                                html: `
+                                  <p><b>Nome:</b> ${cliente.nome}</p>
+                                  <p><b>Email:</b> ${cliente.email}</p>
+                                  <p><b>Telefone:</b> ${cliente.telefone}</p>
+                                  <p><b>CPF:</b> 123456</p>
+                                  <p><b>RG:</b> 654321</p>
+                                  <p><b>Endereço:</b> Rua Força pública, 100</p>
+                                  <p><b>Bairro:</b> Centro </p>
+                                  <p><b>Cidade:</b> Guarulhos </p>
+                                  `,
+                                confirmButtonText: 'OK',
+                              }
+                            )}
+                            data-bs-toggle="tooltip"
+                            title="Informações do cliente"
+                            >
+                              <i className="fas fa-eye"></i>
+                            </button>
+
                             <button
                               className="btn btn-outline-danger btn-sm"
                               onClick={() => handleDelete(cliente.id!)}
+                              data-bs-toggle="tooltip"
+                              title="Excluir cliente"
                             >
                               <i className="fas fa-trash"></i>
                             </button>
+
                           </td>
                         </tr>
                       ))}

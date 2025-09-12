@@ -7,6 +7,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import '@fortawesome/fontawesome-free/css/all.min.css';
+import CriarCliente from './components/criar-cliente/CriarCliente';
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/listar-cliente" element={<ListarCliente />} />
+            <Route path="/criar-cliente" element={<CriarCliente />} />
           </Routes>
         </Layout>
         </div>
