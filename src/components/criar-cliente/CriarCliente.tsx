@@ -1,18 +1,23 @@
 import React, { useState, useContext } from 'react';
 import type { Cliente } from '../../services/types';
-import './CriarCliente.css';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ClienteContext } from '../../contexts/ClienteContext';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 const CriarCliente: React.FC = () => {
-  const [cliente, setCliente] = useState<Cliente>({ nome: '', email: '', telefone: '' });
+  const location = useLocation();
+  const clienteEdit = location.state as Cliente | undefined;
+
+  const [cliente, setCliente] = useState<Cliente>(
+    clienteEdit ?? { nome: '', email: '', telefone: '' }
+  );
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const context = useContext(ClienteContext);
 
   if (!context) throw new Error('ClienteContext não encontrado');
-  const { addCliente } = context;
+  const { addCliente, updateCliente } = context;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -21,46 +26,127 @@ const CriarCliente: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
     if (!cliente.nome.trim()) {
       toast.error('Você deve informar o nome do cliente', { theme: 'colored' });
       return;
     }
 
-    addCliente({ ...cliente, id: Date.now().toString() });
-    toast.success(`Cliente ${cliente.nome} criado com sucesso!`, { theme: 'colored' });
-    setCliente({ nome: '', email: '', telefone: '' });
-
-    // Navegar após um curto delay para mostrar o toast
-    setTimeout(() => navigate('/listar-cliente'), 3500);
+    setIsLoading(true);
+    try {
+      if (cliente.id) {
+        updateCliente(cliente);
+        toast.success(`Cliente ${cliente.nome} atualizado com sucesso!`, { theme: 'colored' });
+      } else {
+        addCliente({ ...cliente, id: Date.now().toString() });
+        toast.success(`Cliente ${cliente.nome} criado com sucesso!`, { theme: 'colored' });
+      }
+      setCliente({ nome: '', email: '', telefone: '' });
+      setTimeout(() => navigate('/listar-cliente'), 1000);
+    } catch {
+      toast.error('Erro ao salvar cliente. Tente novamente.', { theme: 'colored' });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
-    <div className="form-container">
-      <ToastContainer position="top-right" autoClose={3000} />
-      <h1>Criar Cliente</h1>
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label>Nome:</label>
-          <input type="text" name="nome" value={cliente.nome} onChange={handleChange} required />
-        </div>
+    <div className="d-flex justify-content-center p-4">
+      <div className="w-100" style={{ maxWidth: '1200px' }}>
+        <ToastContainer position="top-right" autoClose={3000} />
 
-        <div className="form-group">
-          <label>Email:</label>
-          <input type="email" name="email" value={cliente.email} onChange={handleChange} />
-        </div>
+        <div className="row">
+          {/* Formulário */}
+          <div className="col-12 col-lg-8 col-xl-6 mb-4">
+            <div className="card shadow-sm">
+              <div className="card-header bg-primary text-white">
+                <h4 className="mb-0">{cliente.id ? 'Editar Cliente' : 'Criar Novo Cliente'}</h4>
+              </div>
+              <div className="card-body">
+                <form onSubmit={handleSubmit}>
+                  <div className="mb-3">
+                    <label htmlFor="nome" className="form-label fw-semibold">Nome *</label>
+                    <input
+                      type="text"
+                      className="form-control form-control-lg"
+                      id="nome"
+                      name="nome"
+                      value={cliente.nome}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
 
-        <div className="form-group">
-          <label>Telefone:</label>
-          <input type="tel" name="telefone" value={cliente.telefone} onChange={handleChange} />
-        </div>
+                  <div className="mb-3">
+                    <label htmlFor="email" className="form-label fw-semibold">Email</label>
+                    <input
+                      type="email"
+                      className="form-control form-control-lg"
+                      id="email"
+                      name="email"
+                      value={cliente.email}
+                      onChange={handleChange}
+                    />
+                  </div>
 
-        <button type="button" className="btn btn-error float-end" onClick={() => navigate('/listar-cliente')}>
-          Voltar
-        </button>
-        <button type="submit" className="btn btn-success">
-          Criar Cliente
-        </button>
-      </form>
+                  <div className="mb-4">
+                    <label htmlFor="telefone" className="form-label fw-semibold">Telefone</label>
+                    <input
+                      type="tel"
+                      className="form-control form-control-lg"
+                      id="telefone"
+                      name="telefone"
+                      value={cliente.telefone}
+                      onChange={handleChange}
+                    />
+                  </div>
+
+                  <div className="d-flex gap-2 justify-content-end">
+                    <button
+                      type="button"
+                      className="btn btn-outline-secondary btn-lg"
+                      onClick={() => navigate('/listar-cliente')}
+                      disabled={isLoading}
+                    >
+                      Voltar
+                    </button>
+
+                    <button
+                      type="submit"
+                      className="btn btn-primary btn-lg"
+                      disabled={isLoading}
+                    >
+                      {isLoading ? 'Salvando...' : cliente.id ? 'Atualizar Cliente' : 'Criar Cliente'}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          {/* Barra de dicas */}
+          <div className="col-12 col-lg-4 col-xl-6 mb-4">
+            <div className="card border-info h-100">
+              <div className="card-body">
+                <h6 className="card-title text-info">Dicas para cadastro</h6>
+                <ul className="card-text mb-0">
+                  <li>O campo <strong>Nome</strong> é obrigatório</li>
+                  <li>Email e telefone são opcionais, mas recomendados</li>
+                  <li>Você pode editar essas informações posteriormente</li>
+                  <li>Use nomes completos para melhor organização</li>
+                </ul>
+
+                <hr />
+
+                <h6 className="text-secondary">Próximos passos</h6>
+                <p className="small text-muted">
+                  Após criar o cliente, você poderá adicionar casos, documentos e agendar compromissos relacionados.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

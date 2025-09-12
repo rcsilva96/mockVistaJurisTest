@@ -1,5 +1,9 @@
-/* CriarCliente.css ou Home.css */
-.logo {
-  width: 150px;  /* largura desejada */
-  height: auto;  /* mantém proporção */
+.home-container {
+  display: flex;
+  justify-content: center; /* centraliza horizontalmente */
+  /*height: 100vh;     */      /* ocupa 100% da altura da tela */
+}
+
+.home-content {
+  text-align: center;      /* centraliza o texto e imagem internamente */
 }
