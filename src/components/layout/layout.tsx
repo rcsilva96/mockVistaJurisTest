@@ -10,16 +10,14 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   const location = useLocation();
 
   const menuItems = [
-    { path: '/', icon: 'bi-house-door-fill', label: 'Dashboard' },
-    { path: '/listar-cliente', icon: 'bi-people-fill', label: 'Listar Clientes' },
-    { path: '/criar-cliente', icon: 'bi-person-plus-fill', label: 'Criar Cliente' }
+    { path: '/', icon: 'bi-house-door-fill', label: 'Home' },
+    { path: '/listar-cliente', icon: 'bi-people-fill', label: 'Clientes' },
   ];
 
   const getPageTitle = () => {
     switch(location.pathname) {
       case '/': return 'Dashboard';
-      case '/listar-cliente': return 'Listar Clientes';
-      case '/criar-cliente': return 'Criar Cliente';
+      case '/listar-cliente': return 'Clientes';
       default: return 'VistaJuris';
     }
   };
