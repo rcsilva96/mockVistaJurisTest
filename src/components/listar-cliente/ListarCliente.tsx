@@ -12,7 +12,7 @@ const ListarCliente: React.FC = () => {
   if (!context) throw new Error('ClienteContext não encontrado');
   const { clientes, deleteCliente } = context;
 
-  const handleDelete = (id: string) => {
+  const handleDelete = (id: number) => {
     Swal.fire({
       title: 'Tem certeza?',
       text: 'Você não poderá reverter isso!',
