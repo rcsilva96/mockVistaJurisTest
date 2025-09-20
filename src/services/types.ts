@@ -15,3 +15,18 @@ export interface Advogado {
   ativo: boolean;
 
 }
+
+export interface Processo {
+
+  id?: number;
+  numero: string;
+  descricao: string;
+  status: string;
+
+  clienteId: number;
+  clienteNome: string;
+
+  advogadoId: number;
+  advogadoNome: string;
+
+}

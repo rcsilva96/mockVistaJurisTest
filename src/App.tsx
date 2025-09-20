@@ -10,6 +10,8 @@ import CriarCliente from './components/criar-cliente/CriarCliente';
 import ListarCliente from './components/listar-cliente/ListarCliente';
 import CriarAdvogado from './components/criar-advogado/CriarAdvogado';
 import ListarAdvogado from './components/listar-advogado/ListarAdvogado';
+import CriarProcesso from './components/criar-processo/CriarProcesso';
+import ListarProcesso from './components/listar-processo/ListarProcesso';
 
 function App() {
   return (
@@ -23,6 +25,8 @@ function App() {
             <Route path="/criar-cliente" element={<CriarCliente />} />
             <Route path="/listar-advogado" element={<ListarAdvogado />} />
             <Route path="/criar-advogado" element={<CriarAdvogado />} />
+            <Route path="/listar-processo" element={<ListarProcesso />} />
+            <Route path="/criar-processo" element={<CriarProcesso />} />
           </Routes>
         </Layout>
         </div>

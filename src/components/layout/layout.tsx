@@ -13,6 +13,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     { path: '/', icon: 'bi-house-door-fill', label: 'Home' },
     { path: '/listar-cliente', icon: 'bi-people-fill', label: 'Clientes' },
     { path: '/listar-advogado', icon: 'bi-briefcase-fill', label: 'Advogados'},
+    { path: '/listar-processo', icon: 'bi-people-fill', label: 'Processos'}
   ];
 
   const getPageTitle = () => {
@@ -20,6 +21,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       case '/': return 'Dashboard';
       case '/listar-cliente': return 'Clientes';
       case '/listar-advodado': return 'Advogados';
+      case 'listar-processo': return 'Processo';
       default: return 'VistaJuris';
     }
   };

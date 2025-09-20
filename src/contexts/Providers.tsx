@@ -2,11 +2,13 @@ import React from 'react';
 import type { ReactNode, FC } from 'react';
 import { ClienteProvider } from './ClienteContext';
 import { AdvogadoProvider } from './AdvogadoContext';
+import { ProcessoProvider } from './ProcessoContext';
 
 // Adicione aqui todos os providers que você tiver
 const allProviders: FC<{ children: ReactNode }>[] = [
   ClienteProvider,
   AdvogadoProvider,
+  ProcessoProvider
 ];
 
 interface Props {
