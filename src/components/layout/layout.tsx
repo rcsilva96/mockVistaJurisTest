@@ -12,12 +12,14 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   const menuItems = [
     { path: '/', icon: 'bi-house-door-fill', label: 'Home' },
     { path: '/listar-cliente', icon: 'bi-people-fill', label: 'Clientes' },
+    { path: '/listar-advogado', icon: 'bi-briefcase-fill', label: 'Advogados'},
   ];
 
   const getPageTitle = () => {
     switch(location.pathname) {
       case '/': return 'Dashboard';
       case '/listar-cliente': return 'Clientes';
+      case '/listar-advodado': return 'Advogados';
       default: return 'VistaJuris';
     }
   };

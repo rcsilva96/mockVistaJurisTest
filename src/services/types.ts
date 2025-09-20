@@ -1,6 +1,17 @@
 export interface Cliente {
-  id?: number;         // opcional porque ainda não existe para novos clientes
+  id?: number;         
   nome: string;
   email?: string;
   telefone?: string;
+}
+
+export interface Advogado {
+
+  id?: number;
+  nome: string;
+  escritorio: string;
+  email: string;
+  oab: string;
+  ativo: boolean;
+
 }
