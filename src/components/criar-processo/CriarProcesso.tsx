@@ -16,14 +16,14 @@ const CriarProcesso: React.FC = () => {
   const processoEdit = location.state as Processo | undefined;
 
   const [processo, setProcesso] = useState<Processo>(
-    processoEdit ?? { 
-        numero: '', 
-        descricao: '', 
-        status: '',
-        clienteId: 0,
-        clienteNome: '',
-        advogadoId: 0,
-        advogadoNome: ''
+    processoEdit ?? {
+      numero: '',
+      descricao: '',
+      status: '',
+      clienteId: 0,
+      clienteNome: '',
+      advogadoId: 0,
+      advogadoNome: ''
     }
   );
   const [clientes, setClientes] = useState<Option[]>([]);
@@ -31,6 +31,13 @@ const CriarProcesso: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const context = useContext(ProcessoContext);
+
+  const statusOptions = [
+    { value: "Em andamento", label: "Em andamento" },
+    { value: "Concluído", label: "Concluído" },
+    { value: "Arquivado", label: "Arquivado" },
+    { value: "Suspenso", label: "Suspenso" }
+  ];
 
   if (!context) throw new Error('ProcessoContext não encontrado');
   const { addProcesso, updateProcesso } = context;
@@ -100,7 +107,7 @@ const CriarProcesso: React.FC = () => {
               </div>
               <div className="card-body">
                 <form onSubmit={handleSubmit}>
-                  
+
                   {/* Número */}
                   <div className="mb-3">
                     <label className="form-label fw-semibold">Número do processo *</label>
@@ -145,12 +152,11 @@ const CriarProcesso: React.FC = () => {
                   {/* Status */}
                   <div className="mb-3">
                     <label className="form-label fw-semibold">Status</label>
-                    <input
-                      type="text"
-                      className="form-control form-control-lg"
-                      value={processo.status}
-                      onChange={(e) => setProcesso({ ...processo, status: e.target.value })}
-                      placeholder="Ex: Em andamento, Concluído, Suspenso..."
+                    <Select
+                      options={statusOptions}
+                      value={statusOptions.find(opt => opt.value === processo.status) || null}
+                      onChange={(opt) => setProcesso({ ...processo, status: opt?.value || "" })}
+                      placeholder="Busque e selecione o status do processo"
                     />
                   </div>
 
