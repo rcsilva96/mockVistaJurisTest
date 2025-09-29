@@ -1,17 +1,22 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './components/home/Home';
-import ListarCliente from './components/listar-cliente/ListarCliente';
 import Layout from './components/layout/layout';
-import { ClienteProvider } from './contexts/ClienteContext';
+import Providers from './contexts/Providers'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import CriarCliente from './components/criar-cliente/CriarCliente';
+import ListarCliente from './components/listar-cliente/ListarCliente';
+import CriarAdvogado from './components/criar-advogado/CriarAdvogado';
+import ListarAdvogado from './components/listar-advogado/ListarAdvogado';
+import CriarProcesso from './components/criar-processo/CriarProcesso';
+import ListarProcesso from './components/listar-processo/ListarProcesso';
+import NotFound from './components/not-found/NotFound';
 
 function App() {
   return (
-    <ClienteProvider>
+    <Providers>
       <Router>
         <div className="container py-4">
         <Layout>
@@ -19,11 +24,16 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/listar-cliente" element={<ListarCliente />} />
             <Route path="/criar-cliente" element={<CriarCliente />} />
+            <Route path="/listar-advogado" element={<ListarAdvogado />} />
+            <Route path="/criar-advogado" element={<CriarAdvogado />} />
+            <Route path="/listar-processo" element={<ListarProcesso />} />
+            <Route path="/criar-processo" element={<CriarProcesso />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Layout>
         </div>
       </Router>
-    </ClienteProvider>
+    </Providers>
   );
 }
 

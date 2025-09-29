@@ -24,7 +24,7 @@ const CriarCliente: React.FC = () => {
     setCliente(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!cliente.nome.trim()) {
@@ -35,10 +35,10 @@ const CriarCliente: React.FC = () => {
     setIsLoading(true);
     try {
       if (cliente.id) {
-        updateCliente(cliente);
+        await updateCliente(cliente);
         toast.success(`Cliente ${cliente.nome} atualizado com sucesso!`, { theme: 'colored' });
       } else {
-        addCliente({ ...cliente, id: Date.now().toString() });
+        await addCliente(cliente);
         toast.success(`Cliente ${cliente.nome} criado com sucesso!`, { theme: 'colored' });
       }
       setCliente({ nome: '', email: '', telefone: '' });
