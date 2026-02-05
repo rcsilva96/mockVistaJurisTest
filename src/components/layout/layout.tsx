@@ -13,15 +13,17 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     { path: '/', icon: 'bi-house-door-fill', label: 'Home' },
     { path: '/listar-cliente', icon: 'bi-people-fill', label: 'Clientes' },
     { path: '/listar-advogado', icon: 'bi-briefcase-fill', label: 'Advogados'},
-    { path: '/listar-processo', icon: 'bi-people-fill', label: 'Processos'}
+    { path: '/listar-processo', icon: 'bi-people-fill', label: 'Processos'},
+    { path: '/listar-compromisso', icon: 'bi-calendar-check-fill', label: 'Compromissos'}
   ];
 
   const getPageTitle = () => {
     switch(location.pathname) {
       case '/': return 'Dashboard';
       case '/listar-cliente': return 'Clientes';
-      case '/listar-advodado': return 'Advogados';
-      case 'listar-processo': return 'Processo';
+      case '/listar-advogado': return 'Advogados';
+      case '/listar-processo': return 'Processos';
+      case '/listar-compromisso': return 'Compromissos';
       default: return 'VistaJuris';
     }
   };

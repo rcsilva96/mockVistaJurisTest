@@ -1,3 +1,6 @@
+import type { TipoCompromisso } from '../models/tipo-compromisso';
+import type { StatusCompromisso } from '../models/status-compromisso';
+
 export interface Cliente {
   id?: number;         
   nome: string;
@@ -29,4 +32,24 @@ export interface Processo {
   advogadoId: number;
   advogadoNome: string;
 
+}
+
+export interface Compromisso {
+  id?: number;
+
+  clienteId: number;
+  advogadoId: number;
+  processoId?: number | null;
+
+  data: string; // yyyy-MM-dd
+  hora: string; // HH:mm:ss
+
+  tipo: TipoCompromisso;
+  status: StatusCompromisso;
+
+  local?: string;
+  observacoes?: string;
+
+  criadoEm?: string;     // ISO string
+  atualizadoEm?: string | null;
 }

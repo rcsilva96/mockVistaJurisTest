@@ -12,6 +12,8 @@ import CriarAdvogado from './components/criar-advogado/CriarAdvogado';
 import ListarAdvogado from './components/listar-advogado/ListarAdvogado';
 import CriarProcesso from './components/criar-processo/CriarProcesso';
 import ListarProcesso from './components/listar-processo/ListarProcesso';
+import CriarCompromisso from './components/criar-compromisso/CriarCompromisso';
+import ListarCompromisso from './components/listar-compromisso/ListarCompromisso';
 import NotFound from './components/not-found/NotFound';
 
 function App() {
@@ -28,6 +30,8 @@ function App() {
             <Route path="/criar-advogado" element={<CriarAdvogado />} />
             <Route path="/listar-processo" element={<ListarProcesso />} />
             <Route path="/criar-processo" element={<CriarProcesso />} />
+            <Route path="/listar-compromisso" element={<ListarCompromisso />} />
+            <Route path="/criar-compromisso" element={<CriarCompromisso />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Layout>
