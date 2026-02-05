@@ -51,99 +51,131 @@ const CriarCliente: React.FC = () => {
   };
 
   return (
-    <div className="d-flex justify-content-center p-4">
-      <div className="w-100" style={{ maxWidth: '1200px' }}>
-        <ToastContainer position="top-right" autoClose={3000} />
+    <div className="container-fluid py-4">
+      <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} theme="colored" />
 
-        <div className="row">
-          {/* Formulário */}
-          <div className="col-12 col-lg-8 col-xl-6 mb-4">
-            <div className="card shadow-sm">
-              <div className="card-header bg-primary text-white">
-                <h4 className="mb-0">{cliente.id ? 'Editar Cliente' : 'Criar Novo Cliente'}</h4>
-              </div>
-              <div className="card-body">
-                <form onSubmit={handleSubmit}>
-                  <div className="mb-3">
-                    <label htmlFor="nome" className="form-label fw-semibold">Nome *</label>
+      <div className="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2 className="fw-bold mb-1">{cliente.id ? 'Editar Cliente' : 'Novo Cliente'}</h2>
+          <p className="text-secondary m-0">Preencha as informações abaixo</p>
+        </div>
+        <button
+          className="btn btn-outline-secondary rounded-pill px-4 ms-2"
+          onClick={() => navigate('/listar-cliente')}
+        >
+          <i className="bi bi-arrow-left me-2"></i> Voltar
+        </button>
+      </div>
+
+      <div className="row justify-content-center">
+        {/* Formulário */}
+        <div className="col-12 col-lg-8">
+          <div className="card-premium p-4">
+            <form onSubmit={handleSubmit}>
+              <h5 className="mb-4 fw-bold border-bottom pb-2">Dados Pessoais</h5>
+
+              <div className="row g-3 mb-4">
+                <div className="col-12">
+                  <label htmlFor="nome" className="form-label text-secondary small fw-bold text-uppercase">Nome Completo *</label>
+                  <div className="input-group">
+                    <span className="input-group-text bg-light border-end-0"><i className="bi bi-person text-muted"></i></span>
                     <input
                       type="text"
-                      className="form-control form-control-lg"
+                      className="form-control form-control-lg bg-light border-start-0"
                       id="nome"
                       name="nome"
+                      placeholder="Ex: João da Silva"
                       value={cliente.nome}
                       onChange={handleChange}
                       required
+                      style={{ fontSize: '1rem' }}
                     />
                   </div>
+                </div>
 
-                  <div className="mb-3">
-                    <label htmlFor="email" className="form-label fw-semibold">Email</label>
+                <div className="col-md-6">
+                  <label htmlFor="email" className="form-label text-secondary small fw-bold text-uppercase">Email</label>
+                  <div className="input-group">
+                    <span className="input-group-text bg-light border-end-0"><i className="bi bi-envelope text-muted"></i></span>
                     <input
                       type="email"
-                      className="form-control form-control-lg"
+                      className="form-control bg-light border-start-0"
                       id="email"
                       name="email"
+                      placeholder="joao@exemplo.com"
                       value={cliente.email}
                       onChange={handleChange}
                     />
                   </div>
+                </div>
 
-                  <div className="mb-4">
-                    <label htmlFor="telefone" className="form-label fw-semibold">Telefone</label>
+                <div className="col-md-6">
+                  <label htmlFor="telefone" className="form-label text-secondary small fw-bold text-uppercase">Telefone</label>
+                  <div className="input-group">
+                    <span className="input-group-text bg-light border-end-0"><i className="bi bi-telephone text-muted"></i></span>
                     <input
                       type="tel"
-                      className="form-control form-control-lg"
+                      className="form-control bg-light border-start-0"
                       id="telefone"
                       name="telefone"
+                      placeholder="(11) 99999-9999"
                       value={cliente.telefone}
                       onChange={handleChange}
                     />
                   </div>
-
-                  <div className="d-flex gap-2 justify-content-end">
-                    <button
-                      type="button"
-                      className="btn btn-outline-secondary btn-lg"
-                      onClick={() => navigate('/listar-cliente')}
-                      disabled={isLoading}
-                    >
-                      Voltar
-                    </button>
-
-                    <button
-                      type="submit"
-                      className="btn btn-primary btn-lg"
-                      disabled={isLoading}
-                    >
-                      {isLoading ? 'Salvando...' : cliente.id ? 'Atualizar Cliente' : 'Criar Cliente'}
-                    </button>
-                  </div>
-                </form>
+                </div>
               </div>
-            </div>
+
+              <div className="d-flex justify-content-end gap-2 pt-3 border-top">
+                <button
+                  type="button"
+                  className="btn btn-light rounded-pill px-4"
+                  onClick={() => navigate('/listar-cliente')}
+                  disabled={isLoading}
+                >
+                  Cancelar
+                </button>
+
+                <button
+                  type="submit"
+                  className="btn btn-primary rounded-pill px-4 shadow-sm"
+                  disabled={isLoading}
+                >
+                  {isLoading ? (
+                    <>
+                      <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                      Salvando...
+                    </>
+                  ) : (
+                    <>
+                      <i className="bi bi-check-lg me-2"></i>
+                      {cliente.id ? 'Salvar Alterações' : 'Cadastrar Cliente'}
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
           </div>
+        </div>
 
-          {/* Barra de dicas */}
-          <div className="col-12 col-lg-4 col-xl-6 mb-4">
-            <div className="card border-info h-100">
-              <div className="card-body">
-                <h6 className="card-title text-info">Dicas para cadastro</h6>
-                <ul className="card-text mb-0">
-                  <li>O campo <strong>Nome</strong> é obrigatório</li>
-                  <li>Email e telefone são opcionais, mas recomendados</li>
-                  <li>Você pode editar essas informações posteriormente</li>
-                  <li>Use nomes completos para melhor organização</li>
-                </ul>
-
-                <hr />
-
-                <h6 className="text-secondary">Próximos passos</h6>
-                <p className="small text-muted">
-                  Após criar o cliente, você poderá adicionar casos, documentos e agendar compromissos relacionados.
-                </p>
-              </div>
-            </div>
+        {/* Barra de dicas */}
+        <div className="col-12 col-lg-4 mt-4 mt-lg-0">
+          <div className="card-premium p-4 bg-primary bg-opacity-10 border-primary border-opacity-10">
+            <h6 className="card-title fw-bold text-primary mb-3"><i className="bi bi-lightbulb me-2"></i>Dicas úteis</h6>
+            <ul className="list-unstyled mb-0 d-flex flex-column gap-2 text-secondary small">
+              <li className="d-flex align-items-start">
+                <i className="bi bi-check-circle-fill text-primary me-2 mt-1"></i>
+                <span>Use o <strong>nome completo</strong> do cliente para facilitar a busca em processos judiciais.</span>
+              </li>
+              <li className="d-flex align-items-start">
+                <i className="bi bi-check-circle-fill text-primary me-2 mt-1"></i>
+                <span>Mantenha o <strong>email</strong> atualizado para notificações automáticas.</span>
+              </li>
+              <li className="d-flex align-items-start">
+                <i className="bi bi-check-circle-fill text-primary me-2 mt-1"></i>
+                <span>O telefone deve incluir o <strong>DDD</strong> para integração com WhatsApp.</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
